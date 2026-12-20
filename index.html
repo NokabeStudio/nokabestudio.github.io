@@ -1,14 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Nokabe Studio designs and develops digital products, including games, apps, real-time simulations and XR products.">
+  <meta name="description" content="Nokabe Studio builds its own digital products and brings the same hands-on approach to client projects, including games, apps, real-time simulations and XR applications.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nokabe Studio">
-  <meta property="og:title" content="Nokabe Studio - Games, Simulations &amp; Immersive Products">
-  <meta property="og:description" content="From research and design to the development of digital products.">
+  <meta property="og:title" content="Nokabe Studio - Digital Product Makers">
+  <meta property="og:description" content="We build our own products and help you build yours, from research and design to development.">
   <meta property="og:url" content="https://nokabestudio.github.io/">
   <link rel="canonical" href="https://nokabestudio.github.io/">
   <link rel="icon" href="assets/icons/nokabe.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&amp;display=swap">
-  <title>Nokabe Studio - Games, Simulations &amp; Immersive Products</title>
+  <title>Nokabe Studio - Digital Product Makers</title>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -29,9 +29,11 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">Nokabe<br>Studio</span>
       </a>
-      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>Menu</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
       <nav class="nav" id="primary-nav" aria-label="Primary">
-        <a href="#works">Our Work</a>
+        <a href="#works">Our Products</a>
         <a href="#services">What We Do</a>
         <a class="button button-outline" href="#contact">Let's Talk</a>
       </nav>
@@ -40,19 +42,29 @@
 
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="page-title">
-      <h1 id="page-title">From research and design to the development of <em>digital products.</em></h1>
+      <h1 id="page-title">Digital <em>product makers</em>.</h1>
       <div class="hero-bottom">
-        <p>We develop our own products and help our clients build games, apps, real-time simulations and XR applications.</p>
+        <p>We build our own products and help you build <em>yours.</em> From idea to launch, we bring the same hands-on approach to every game, app, real-time simulation and XR application we develop.</p>
       </div>
     </section>
 
     <section class="section wrap" id="works" aria-labelledby="work-title">
-      <h2 class="section-heading" id="work-title"><span>Our Work</span></h2>
+      <h2 class="section-heading" id="work-title"><span>Our Products</span></h2>
       <article class="work-project" aria-labelledby="fingerboarding-title">
         <h3 class="work-project-title" id="fingerboarding-title">Fingerboarding XR</h3>
-        <iframe class="project-trailer" src="https://player.vimeo.com/video/1256736803?app_id=122963&amp;muted=1&amp;autoplay=1&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Fingerboarding XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        <p class="section-copy work-description">An original XR game that brings the creativity and precision of miniature skateboarding into immersive digital skateparks, combining real-time interaction with the freedom to explore and experiment.</p>
-        <button class="button button-outline work-play" type="button" aria-disabled="true">Play Fingerboarding XR</button>
+        <div class="project-trailer">
+          <iframe src="https://player.vimeo.com/video/1256736803?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Fingerboarding XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="section-copy work-description">Explore digital skateparks, practise your fingerboarding tricks and find new ways to skate. Try different lines and obstacles, refine your skills and develop your own style with every session.</p>
+        <button class="button button-outline work-play" type="button" disabled>Coming soon</button>
+      </article>
+      <article class="work-project" aria-labelledby="biomi-title">
+        <h3 class="work-project-title" id="biomi-title">Biomi XR</h3>
+        <div class="project-trailer">
+          <iframe src="https://player.vimeo.com/video/1256857107?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Biomi XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="section-copy work-description">Take a break and tend to your own garden. Care for your plants, watch them grow over time and enjoy the simple pleasure of creating a peaceful green space at your own pace.</p>
+        <button class="button button-outline work-play" type="button" disabled>Coming soon</button>
       </article>
     </section>
 
@@ -62,30 +74,42 @@
         <li class="service" tabindex="0">
           <div class="service-intro">
             <h3>Game Development</h3>
-            <p>Games built around engaging mechanics, responsive controls and real-time interaction.</p>
+            <button class="service-toggle" type="button" aria-label="Game Development details" aria-expanded="false" aria-controls="game-details" hidden></button>
+            <p>We bring our experience developing games to your project, with a focus on engaging mechanics, responsive controls and playability.</p>
           </div>
-          <ul><li>Gameplay and interaction</li><li>Playable prototypes</li><li>Playtesting and refinement</li></ul>
+          <ul id="game-details"><li>Gameplay and interaction</li><li>Playable prototypes</li><li>Playtesting and refinement</li></ul>
         </li>
         <li class="service" tabindex="0">
           <div class="service-intro">
             <h3>XR Development</h3>
-            <p>XR products that bring digital content into the world around us through virtual and mixed reality.</p>
+            <button class="service-toggle" type="button" aria-label="XR Development details" aria-expanded="false" aria-controls="xr-details" hidden></button>
+            <p>We design and build virtual and mixed reality applications that make interacting with digital content feel natural.</p>
           </div>
-          <ul><li>VR and mixed reality</li><li>Spatial interaction design</li><li>Device testing</li></ul>
+          <ul id="xr-details"><li>VR and mixed reality</li><li>Spatial interaction design</li><li>Device testing</li></ul>
         </li>
         <li class="service" tabindex="0">
           <div class="service-intro">
             <h3>Real-Time Simulations</h3>
-            <p>Interactive worlds and simulations for exploring, learning and experimenting in real time.</p>
+            <button class="service-toggle" type="button" aria-label="Real-Time Simulations details" aria-expanded="false" aria-controls="simulation-details" hidden></button>
+            <p>We create interactive worlds and simulations that allow people to explore, learn, practise and experiment in real time.</p>
           </div>
-          <ul><li>Real-time 3D environments</li><li>Physics-based behaviours</li><li>Procedural generation</li></ul>
+          <ul id="simulation-details"><li>Real-time 3D environments</li><li>Physics-based behaviours</li><li>Procedural generation</li></ul>
+        </li>
+        <li class="service" tabindex="0">
+          <div class="service-intro">
+            <h3>App Development</h3>
+            <button class="service-toggle" type="button" aria-label="App Development details" aria-expanded="false" aria-controls="app-details" hidden></button>
+            <p>We design and develop apps around real user needs, with intuitive interfaces and the features that make your idea useful.</p>
+          </div>
+          <ul id="app-details"><li>App design and development</li><li>User interfaces and interaction</li><li>Testing and refinement</li></ul>
         </li>
         <li class="service" tabindex="0">
           <div class="service-intro">
             <h3>Product Strategy &amp; Prototyping</h3>
-            <p>We turn early ideas into a clear product direction, explore possibilities and validate concepts before development.</p>
+            <button class="service-toggle" type="button" aria-label="Product Strategy and Prototyping details" aria-expanded="false" aria-controls="strategy-details" hidden></button>
+            <p>We work with you from the first idea, researching opportunities, building prototypes and testing concepts to shape your product.</p>
           </div>
-          <ul><li>Research and discovery</li><li>Product strategy and scope</li><li>Interactive prototypes</li></ul>
+          <ul id="strategy-details"><li>Research and discovery</li><li>Product strategy and scope</li><li>Interactive prototypes</li></ul>
         </li>
       </ul>
     </section>
@@ -93,7 +117,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <h2 id="contact-title">Let's Talk</h2>
-        <p class="contact-copy">Share a brief overview of your project, its objectives and current stage of development. Our team will respond personally to discuss how our expertise can contribute to your product.</p>
+        <p class="contact-copy">Tell us what you have in mind. Whether you are starting with an idea or already developing a product, we can explore what to build together and how to get there.</p>
         <a class="button" href="mailto:digitalnokabe@gmail.es">digitalnokabe@gmail.es <span aria-hidden="true">↗</span></a>
       </div>
     </section>

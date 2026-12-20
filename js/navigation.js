@@ -2,10 +2,15 @@
   const button = document.querySelector('.menu-toggle');
   const nav = document.getElementById('primary-nav');
   const desktop = window.matchMedia('(min-width: 48rem)');
+  const brand = document.querySelector('.brand');
+  const pageContent = document.querySelectorAll('main, footer, .skip-link');
 
   function setExpanded(expanded) {
     button.setAttribute('aria-expanded', String(expanded));
-    nav.hidden = !desktop.matches && !expanded;
+    button.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
+    nav.inert = !desktop.matches && !expanded;
+    document.documentElement.classList.toggle('menu-open', expanded);
+    pageContent.forEach((element) => { element.inert = expanded; });
   }
 
   function updateLayout() {
@@ -24,10 +29,12 @@
     const target = event.target.closest('a');
     if (!target || desktop.matches) return;
     const section = document.querySelector(target.hash);
+    setExpanded(false);
     section.tabIndex = -1;
     section.focus({ preventScroll: true });
-    setExpanded(false);
   });
+
+  brand.addEventListener('click', () => setExpanded(false));
 
   button.closest('header').addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {

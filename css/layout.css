@@ -37,7 +37,7 @@
 }
 
 .hero {
-  padding-block: clamp(72px, 12vw, 188px) clamp(58px, 8vw, 120px);
+  padding-block: clamp(44px, 9vw, 88px) 28px;
 }
 
 .hero h1 {
@@ -65,12 +65,15 @@
 .hero-bottom p {
   font-size: clamp(18px, 2vw, 27px);
 }
+.hero-bottom p em { color: var(--accent); }
 
 .section-copy { font-size: clamp(16px, 1.5vw, 21px); }
 
 .section {
   padding-block: clamp(40px, 5vw, 80px);
 }
+
+#works { padding-top: clamp(28px, 3vw, 40px); }
 
 .section h2 { color: var(--accent); }
 .section-heading {
@@ -95,7 +98,7 @@
   gap: 16px;
   margin-top: clamp(20px, 2.4vw, 36px);
 }
-.work-project-title { font-size: clamp(22px, 2.5vw, 36px); }
+.work-project-title { color: var(--accent); font-size: clamp(22px, 2.5vw, 36px); }
 .work-description { max-width: 48ch; }
 .work-play { justify-self: start; }
 
@@ -108,12 +111,20 @@
 }
 
 .project-trailer {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
+  min-width: 0;
   aspect-ratio: 16 / 9;
-  border: 0;
   background: var(--ink);
+}
+
+.project-trailer iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .contact {
