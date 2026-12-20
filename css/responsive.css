@@ -1,0 +1,44 @@
+﻿@media (min-width: 48rem) {
+  html { scroll-padding-top: 84px; }
+  .masthead-inner { min-height: 84px; }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 84px);
+    padding-block: clamp(110px, 16vw, 246px) clamp(36px, 4vw, 62px);
+  }
+  .nav { width: auto; padding-block: 0; gap: clamp(16px, 2.1vw, 32px); }
+  .service { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; }
+  .work-project {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "trailer title" "trailer description" "trailer play";
+    gap: 12px clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .project-trailer { grid-area: trailer; }
+  .work-project-title { grid-area: title; align-self: end; }
+  .work-description { grid-area: description; align-self: start; }
+  .work-play { grid-area: play; align-self: start; }
+}
+
+@media (min-width: 48rem) {
+  .service { padding-inline: clamp(14px, 1.5vw, 24px); }
+  .service-intro { max-width: 87%; }
+  .service:is(:hover, :focus-visible)::before, .service:is(:hover, :focus-visible)::after { opacity: 1; }
+  .service:is(:hover, :focus-visible) h3, .service:is(:hover, :focus-visible) p { color: white; }
+}
+
+@media (max-width: 47.99rem) {
+  .service ul { display: none; }
+  .service:is(:hover, :focus-visible) ul { display: grid; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .nav a, .service::before, .service::after, .service h3, .service p { transition: none; }
+  .service ul li { transition: none !important; }
+}

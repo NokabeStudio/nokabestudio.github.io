@@ -1,0 +1,123 @@
+﻿.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 39px;
+  background: currentColor;
+  mask: url("../assets/icons/nokabe.svg") center / contain no-repeat;
+}
+
+.brand-name { line-height: .9; }
+
+.nav a:not(.button) {
+  text-decoration: underline transparent;
+  text-underline-offset: .3em;
+  transition: color .25s ease, text-decoration-color .25s ease;
+}
+
+.nav a:not(.button):is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.button, .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.button-outline { color: var(--accent); }
+.button-solid, .button-outline:not(:disabled):is(:hover, :focus-visible) { color: white; background: var(--accent); border-color: var(--accent); }
+.button-solid:is(:hover, :focus-visible) { color: var(--accent); background: white; }
+.contact .button:is(:hover, :focus-visible) { color: var(--accent); background: white; border-color: white; }
+.contact :focus-visible { outline-color: white; }
+
+.service {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+  padding-block: 14px;
+}
+
+.service::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 40px 12px 12px 40px;
+  clip-path: polygon(0 0, 56% 0, calc(56% + 48px) 50%, 56% 100%, 0 100%, 0 calc(50% + 12px), 12px 50%, 0 calc(50% - 12px));
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.service::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 12px;
+  height: 18px;
+  transform: translateY(-50%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+
+.service h3 {
+  margin-bottom: 10px;
+  font-size: clamp(22px, 2.5vw, 36px);
+}
+
+.service p { max-width: 48ch; color: var(--muted); }
+.service h3, .service p { transition: color .25s ease; }
+
+.service ul {
+  display: grid;
+  overflow: hidden;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.service ul li {
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity .25s ease, transform .38s cubic-bezier(.2, .75, .25, 1);
+}
+
+.service ul li:nth-child(1) { transition-delay: .13s; }
+.service ul li:nth-child(2) { transition-delay: .065s; }
+.service:is(:hover, :focus-visible) ul li { opacity: 1; transform: translateX(0); transition-delay: 0s; }
+.service:is(:hover, :focus-visible) ul li:nth-child(2) { transition-delay: .065s; }
+.service:is(:hover, :focus-visible) ul li:nth-child(3) { transition-delay: .13s; }
+
+
