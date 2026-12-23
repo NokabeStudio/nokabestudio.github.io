@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Nokabe Studio builds its own digital products and brings the same hands-on approach to client projects, including games, apps, real-time simulations and XR applications.">
+  <meta name="theme-color" content="#f0f2f6">
+  <script src="js/theme.js"></script>
+  <meta name="description" content="Nokabe Studio is an indie game studio making games for PC and XR.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nokabe Studio">
-  <meta property="og:title" content="Nokabe Studio - Digital Product Makers">
-  <meta property="og:description" content="We build our own products and help you build yours, from research and design to development.">
+  <meta property="og:title" content="Nokabe Studio - We create new ways to play">
+  <meta property="og:description" content="We create new ways to play. Indie game makers for PC and XR.">
   <meta property="og:url" content="https://nokabestudio.github.io/">
   <meta property="og:image" content="https://nokabestudio.github.io/assets/illustrations/nokabe_inverted_logo.png">
   <meta property="og:image:secure_url" content="https://nokabestudio.github.io/assets/illustrations/nokabe_inverted_logo.png">
@@ -18,8 +19,8 @@
   <meta property="og:image:alt" content="Nokabe Studio logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@nokabestudio">
-  <meta name="twitter:title" content="Nokabe Studio - Digital Product Makers">
-  <meta name="twitter:description" content="We build our own products and help you build yours, from research and design to development.">
+  <meta name="twitter:title" content="Nokabe Studio - We create new ways to play">
+  <meta name="twitter:description" content="We create new ways to play. Indie game makers for PC and XR.">
   <meta name="twitter:image" content="https://nokabestudio.github.io/assets/illustrations/nokabe_inverted_logo.png">
   <meta name="twitter:image:alt" content="Nokabe Studio logo">
   <link rel="canonical" href="https://nokabestudio.github.io/">
@@ -29,9 +30,12 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/backgrounds.css">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&amp;display=swap">
-  <title>Nokabe Studio - Digital Product Makers</title>
+  <title>Nokabe Studio - We create new ways to play</title>
   <script type="module" src="js/main.js"></script>
+  <script defer src="js/backgrounds.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,90 +51,113 @@
       <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="#works">Our Products</a>
         <a href="#services">What We Do</a>
-        <a class="button button-outline" href="#contact">Let's Talk</a>
+        <a href="#about">About Us</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="page-title">
-      <h1 id="page-title">Digital <em>product makers</em>.</h1>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-platform hero-platform-xr" hidden></span>
+        <span class="hero-platform hero-platform-portable" hidden></span>
+        <span class="hero-platform hero-platform-pc" hidden></span>
+        <span class="hero-platform hero-platform-console" hidden></span>
+        <span class="hero-logo-float"><span class="hero-logo-mark"></span></span>
+      </div>
+      <h1 id="page-title">We create new ways <em>to play.</em></h1>
       <div class="hero-bottom">
-        <p>We build our own products and help you build <em>yours.</em> From idea to launch, we bring the same hands-on approach to every game, app, real-time simulation and XR application we develop.</p>
+        <p>Indie game makers for PC and XR.</p>
       </div>
     </section>
 
     <section class="section wrap" id="works" aria-labelledby="work-title">
       <h2 class="section-heading" id="work-title"><span>Our Products</span></h2>
-      <article class="work-project" aria-labelledby="fingerboarding-title">
-        <h3 class="work-project-title" id="fingerboarding-title">Fingerboarding XR</h3>
-        <div class="project-trailer">
-          <iframe src="https://player.vimeo.com/video/1256736803?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Fingerboarding XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <p class="section-copy work-description">Explore digital skateparks, practise your fingerboarding tricks and find new ways to skate. Try different lines and obstacles, refine your skills and develop your own style with every session.</p>
-        <button class="button button-outline work-play" type="button" disabled>Coming soon</button>
-      </article>
-      <article class="work-project" aria-labelledby="biomi-title">
-        <h3 class="work-project-title" id="biomi-title">Biomi XR</h3>
-        <div class="project-trailer">
-          <iframe src="https://player.vimeo.com/video/1256857107?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Biomi XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <p class="section-copy work-description">Take a break and tend to your own garden. Care for your plants, watch them grow over time and enjoy the simple pleasure of creating a peaceful green space at your own pace.</p>
-        <button class="button button-outline work-play" type="button" disabled>Coming soon</button>
-      </article>
+      <div class="work-grid">
+        <article class="work-project" aria-labelledby="fingerboarding-title">
+          <div class="project-trailer">
+            <iframe src="https://player.vimeo.com/video/1256736803?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Fingerboarding XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="work-project-heading">
+            <h3 class="work-project-title" id="fingerboarding-title">Fingerboarding XR</h3>
+            <span class="chip">Coming soon</span>
+          </div>
+          <p class="section-copy work-description">Explore digital skateparks, practise your fingerboarding tricks and find new ways to skate. Try different lines and obstacles, refine your skills and develop your own style with every session.</p>
+        </article>
+        <article class="work-project" aria-labelledby="biomi-title">
+          <div class="project-trailer">
+            <iframe src="https://player.vimeo.com/video/1256857107?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Biomi XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="work-project-heading">
+            <h3 class="work-project-title" id="biomi-title">Biomi XR</h3>
+            <span class="chip">Coming soon</span>
+          </div>
+          <p class="section-copy work-description">Take a break and tend to your own garden. Care for your plants, watch them grow over time and enjoy the simple pleasure of creating a peaceful green space at your own pace.</p>
+        </article>
+        <article class="work-project" aria-labelledby="robot-game-title">
+          <div class="project-trailer project-placeholder" aria-label="Project preview pending">
+            <span>Preview in development</span>
+          </div>
+          <div class="work-project-heading">
+            <h3 class="work-project-title" id="robot-game-title">Untitled Robot Game</h3>
+            <span class="chip">In development</span>
+          </div>
+          <p class="section-copy work-description">An adventure about a robot, a scientist and a handful of seeds.</p>
+        </article>
+      </div>
     </section>
 
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <h2 class="section-heading" id="services-title"><span>What We Do</span></h2>
       <ul class="service-list">
-        <li class="service" tabindex="0">
+        <li class="service service-xr">
+          <div class="service-intro">
+            <h3>VR &amp; XR Development</h3>
+            <p>We specialise in VR and XR games, with natural interactions using hand tracking and controllers.</p>
+          </div>
+          <ul class="service-chips"><li class="chip">Hand tracking</li><li class="chip">Controller interactions</li><li class="chip">Spatial interaction design</li><li class="chip">Device testing</li></ul>
+        </li>
+        <li class="service service-game">
           <div class="service-intro">
             <h3>Game Development</h3>
-            <button class="service-toggle" type="button" aria-label="Game Development details" aria-expanded="false" aria-controls="game-details" hidden></button>
-            <p>We bring our experience developing games to your project, with a focus on engaging mechanics, responsive controls and playability.</p>
+            <p>We develop games with a focus on engaging mechanics, responsive controls and playability.</p>
           </div>
-          <ul id="game-details"><li>Gameplay and interaction</li><li>Playable prototypes</li><li>Playtesting and refinement</li></ul>
-        </li>
-        <li class="service" tabindex="0">
-          <div class="service-intro">
-            <h3>XR Development</h3>
-            <button class="service-toggle" type="button" aria-label="XR Development details" aria-expanded="false" aria-controls="xr-details" hidden></button>
-            <p>We design and build virtual and mixed reality applications that make interacting with digital content feel natural.</p>
-          </div>
-          <ul id="xr-details"><li>VR and mixed reality</li><li>Spatial interaction design</li><li>Device testing</li></ul>
-        </li>
-        <li class="service" tabindex="0">
-          <div class="service-intro">
-            <h3>Real-Time Simulations</h3>
-            <button class="service-toggle" type="button" aria-label="Real-Time Simulations details" aria-expanded="false" aria-controls="simulation-details" hidden></button>
-            <p>We create interactive worlds and simulations that allow people to explore, learn, practise and experiment in real time.</p>
-          </div>
-          <ul id="simulation-details"><li>Real-time 3D environments</li><li>Physics-based behaviours</li><li>Procedural generation</li></ul>
-        </li>
-        <li class="service" tabindex="0">
-          <div class="service-intro">
-            <h3>App Development</h3>
-            <button class="service-toggle" type="button" aria-label="App Development details" aria-expanded="false" aria-controls="app-details" hidden></button>
-            <p>We design and develop apps around real user needs, with intuitive interfaces and the features that make your idea useful.</p>
-          </div>
-          <ul id="app-details"><li>App design and development</li><li>User interfaces and interaction</li><li>Testing and refinement</li></ul>
-        </li>
-        <li class="service" tabindex="0">
-          <div class="service-intro">
-            <h3>Product Strategy &amp; Prototyping</h3>
-            <button class="service-toggle" type="button" aria-label="Product Strategy and Prototyping details" aria-expanded="false" aria-controls="strategy-details" hidden></button>
-            <p>We work with you from the first idea, researching opportunities, building prototypes and testing concepts to shape your product.</p>
-          </div>
-          <ul id="strategy-details"><li>Research and discovery</li><li>Product strategy and scope</li><li>Interactive prototypes</li></ul>
+          <ul class="service-chips"><li class="chip">Gameplay and interaction</li><li class="chip">Game design and mechanics</li><li class="chip">Playtesting and refinement</li></ul>
         </li>
       </ul>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <h2 id="contact-title">Let's Talk</h2>
-        <p class="contact-copy">Tell us what you have in mind. Whether you are starting with an idea or already developing a product, we can explore what to build together and how to get there.</p>
-        <a class="button" href="mailto:digitalnokabe@gmail.es">digitalnokabe@gmail.es <span aria-hidden="true">↗</span></a>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <img class="about-logo" src="assets/icons/nokabe.svg" alt="Nokabe Studio">
+        <h2 id="about-title">About Us</h2>
+        <p class="about-copy">We're four friends with different skills and a shared passion for creating together and bringing the games we want to play to life.</p>
+        <ul class="team-grid" aria-label="Our team">
+          <li class="team-member">
+            <div class="team-photo" aria-hidden="true"></div>
+            <h3>Papagolf</h3>
+            <p>Software Engineer</p>
+          </li>
+          <li class="team-member">
+            <div class="team-photo" aria-hidden="true"></div>
+            <h3>Artpablo88</h3>
+            <p>3D Generalist</p>
+          </li>
+          <li class="team-member">
+            <div class="team-photo" aria-hidden="true"></div>
+            <h3>Hummoo</h3>
+            <p>Technical Artist</p>
+          </li>
+          <li class="team-member">
+            <div class="team-photo" aria-hidden="true"></div>
+            <h3>Ni_a_tiros_mato</h3>
+            <p>Technical Artist</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
@@ -145,6 +172,19 @@
     </nav>
     <span>© Nokabe Studio</span>
   </footer>
+  <div class="background-preview" hidden>
+    <label for="background-variant">Background</label>
+    <select id="background-variant">
+      <option value="nokabe">Nokabe - blue creative palette</option>
+      <option value="original">Original blue dots</option>
+      <option value="studio">Studio - warm minimal</option>
+      <option value="atmosphere">Atmosphere - soft gradients</option>
+      <option value="blueprint">Blueprint - technical grid</option>
+      <option value="paper">Paper - subtle texture</option>
+      <option value="signal">Signal - digital geometry</option>
+    </select>
+    <a href="index.html">Exit preview</a>
+  </div>
 </body>
 </html>
 

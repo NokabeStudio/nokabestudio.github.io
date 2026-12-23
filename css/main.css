@@ -1,22 +1,28 @@
-﻿:root {
-  --paper: #fff;
-  --ink: #11110f;
-  --muted: #65645f;
+:root {
+  --paper: #f0f2f6;
+  --ink: #20243a;
+  --muted: #51576b;
   --accent: #003ffc;
-  /* --accent: #146adb; */
-  --accent-soft: #dce5ff;
-  --line: #dededa;
+  --line: #d6dae5;
+  --chip-bg: #ffe8a3;
+  --chip-ink: #17254e;
+  --xr-chip-bg: #c9e8ff;
+  --game-chip-bg: #dcd5ff;
+  --secondary-chip-bg: #c7f0e2;
+  --about-ink: #fff;
+  --about-muted: #dce5ff;
+  --about-logo-filter: none;
+  --noise-layer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch' seed='8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.16' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0 / 160px 160px repeat;
+  --about-background: var(--noise-layer), repeating-linear-gradient(to right, #ffffff16 0 1px, transparent 1px 48px), repeating-linear-gradient(to bottom, #ffffff16 0 1px, transparent 1px 48px), var(--accent);
   --gutter: clamp(18px, 4vw, 72px);
+  --logo-circle-size: min(170px, calc(25vw - var(--gutter) * .5));
   --edge-fade: max(var(--gutter), calc((100% - 1640px) / 2));
   font-family: Satoshi, Arial, sans-serif;
   color: var(--ink);
-  background: var(--paper);
-  background-image:
-    linear-gradient(to right, var(--paper), transparent var(--edge-fade), transparent calc(100% - var(--edge-fade)), var(--paper)),
-    radial-gradient(circle, #e1e1e1 1.15px, transparent 1.3px);
-  background-size: 100% 100%, 15px 15px;
-  background-repeat: no-repeat, repeat;
-  background-attachment: fixed, fixed;
+  background:
+    var(--noise-layer),
+    linear-gradient(128deg, transparent 0 62%, #003ffc06 62% 80%, transparent 80%),
+    var(--paper);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

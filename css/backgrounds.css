@@ -1,0 +1,98 @@
+:root[data-background] {
+  --paper: #fff;
+  --ink: #11110f;
+  --muted: #65645f;
+  --accent: #003ffc;
+  --line: #dededa;
+  --chip-bg: #dce5ff;
+  --chip-ink: #003ffc;
+  --xr-chip-bg: #dce5ff;
+  --game-chip-bg: #dce5ff;
+  --secondary-chip-bg: #dce5ff;
+  --about-ink: #fff;
+  --about-muted: #dce5ff;
+  --about-logo-filter: none;
+}
+
+:root[data-background="original"] {
+  background:
+    linear-gradient(to right, #fff, transparent var(--edge-fade), transparent calc(100% - var(--edge-fade)), #fff),
+    radial-gradient(circle, #e1e1e1 1.15px, transparent 1.3px);
+  background-size: 100% 100%, 15px 15px;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed;
+  --about-background: linear-gradient(to right, #003ffc, transparent var(--edge-fade), transparent calc(100% - var(--edge-fade)), #003ffc), radial-gradient(circle, #ffffff60 1.15px, transparent 1.3px) 0 0 / 15px 15px, #003ffc;
+}
+
+:root[data-background="studio"] {
+  background: #f7f7f5;
+  --about-background: #003ffc;
+}
+
+:root[data-background="atmosphere"] {
+  background:
+    radial-gradient(ellipse at 92% 9%, #dce5ff 0%, transparent 39%),
+    radial-gradient(ellipse at 8% 62%, #e8f4ff 0%, transparent 38%),
+    radial-gradient(ellipse at 100% 100%, #f0e9ff 0%, transparent 35%),
+    #fff;
+  background-attachment: fixed;
+  --about-background: radial-gradient(ellipse at 90% 15%, #395ef8, transparent 55%), linear-gradient(115deg, #003ffc, #162aba);
+}
+
+:root[data-background="blueprint"] {
+  background:
+    linear-gradient(to right, #fff, transparent 16%, transparent 84%, #fff),
+    repeating-linear-gradient(to right, #003ffc0b 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(to bottom, #003ffc0b 0 1px, transparent 1px 48px),
+    #fff;
+  background-attachment: fixed;
+  --about-background: repeating-linear-gradient(to right, #ffffff15 0 1px, transparent 1px 48px), repeating-linear-gradient(to bottom, #ffffff15 0 1px, transparent 1px 48px), #003ffc;
+}
+
+:root[data-background="paper"] {
+  background:
+    repeating-linear-gradient(45deg, #10224505 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(135deg, #10224504 0 1px, transparent 1px 5px),
+    #f7f6f2;
+  --about-background: repeating-linear-gradient(45deg, #ffffff0b 0 1px, transparent 1px 4px), #003ffc;
+}
+
+:root[data-background="signal"] {
+  background:
+    linear-gradient(135deg, transparent 0 55%, #003ffc06 55% 61%, transparent 61% 66%, #003ffc0b 66% 80%, transparent 80%),
+    linear-gradient(145deg, #fff 40%, #eef2ff 100%);
+  background-attachment: fixed;
+  --about-background: linear-gradient(135deg, transparent 0 60%, #ffffff12 60% 65%, transparent 65% 70%, #ffffff18 70% 85%, transparent 85%), #003ffc;
+}
+
+.background-preview {
+  position: fixed;
+  z-index: 4;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #11110f18;
+  font-size: 14px;
+}
+
+.background-preview label { font-weight: 500; }
+.background-preview select {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+.background-preview a { color: var(--accent); }

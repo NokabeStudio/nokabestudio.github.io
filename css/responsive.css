@@ -1,54 +1,48 @@
-﻿@media (min-width: 48rem) {
-  html { scroll-padding-top: 84px; }
-  .masthead-inner { min-height: 84px; }
-  .hero {
-    padding-block: clamp(205px, 21vw, 400px) clamp(22px, 2vw, 32px);
-  }
-  .nav { width: auto; padding-block: 0; gap: clamp(16px, 2.1vw, 32px); }
-  .service { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; }
-  .work-project {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-areas: "trailer title" "trailer description" "trailer play";
-    gap: 12px clamp(24px, 4vw, 56px);
+@media (min-width: 48rem) {
+  html { scroll-padding-top: 96px; }
+  .masthead { padding-top: 10px; }
+  .masthead-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(14px, 2vw, 28px);
     align-items: center;
+    min-height: 74px;
+    padding-inline: clamp(20px, 2.5vw, 36px);
   }
-  .project-trailer { grid-area: trailer; }
-  .work-project-title { grid-area: title; align-self: end; }
-  .work-description { grid-area: description; align-self: start; }
-  .work-play { grid-area: play; align-self: start; }
+  .masthead .brand { justify-self: start; }
+  .masthead .brand-name { font-weight: 500; }
+  .hero {
+    padding-block: clamp(30px, 4vw, 58px) clamp(22px, 2vw, 32px);
+  }
+  .nav {
+    grid-column: 2;
+    width: auto;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    padding-block: 0;
+    gap: clamp(22px, 3.2vw, 52px);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .work-grid, .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (min-width: 48rem) {
-  .service { padding-inline: clamp(14px, 1.5vw, 24px); }
-  .service-intro { max-width: 87%; padding-left: 2px; }
-  .service-intro h3 { position: relative; }
-  .service-intro h3::before {
-    content: "";
-    position: absolute;
-    left: -26px;
-    top: .55em;
-    width: 12px;
-    height: 18px;
-    background: var(--accent);
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-    transform: translateY(-50%);
-    transition: background-color .25s ease;
-  }
-  .service:is(:hover, :focus-visible) h3::before { background: white; }
-  .service::before {
-    opacity: 1;
-    mask-image: linear-gradient(to right, black 42%, transparent 58%);
-    mask-size: 240% 100%;
-    mask-position: right;
-    mask-repeat: no-repeat;
-    transition: mask-position .6s ease;
-  }
-  .service:is(:hover, :focus-visible)::before { mask-position: left; }
-  .service:is(:hover, :focus-visible) h3, .service:is(:hover, :focus-visible) p { color: white; }
+@media (min-width: 64rem) {
+  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 47.99rem) {
-  a, button, .service-intro { -webkit-tap-highlight-color: transparent; }
+  :root { --logo-circle-size: min(105px, calc(25vw - var(--gutter) * .5)); }
+  html { scroll-padding-top: 84px; }
+  .masthead-inner { column-gap: 4px; }
+  .masthead .brand { margin-inline-end: auto; }
+  .hero h1 { font-size: clamp(26px, 8.5vw, 52px); line-height: 1.05; }
+  .hero-art {
+    width: min(100%, 420px);
+    margin-bottom: 22px;
+  }
+  a, button { -webkit-tap-highlight-color: transparent; }
   .menu-toggle {
     width: 44px;
     height: 44px;
@@ -78,7 +72,7 @@
   .masthead::before {
     content: "";
     position: fixed;
-    inset: 68px 0 0;
+    inset: 72px 0 0;
     background: rgb(0 0 0 / 18%);
     backdrop-filter: blur(4px);
     opacity: 0;
@@ -92,25 +86,31 @@
   }
   .menu-toggle:not([hidden]) + .nav {
     position: fixed;
-    inset: 68px 0 0 auto;
-    width: 50%;
+    inset: 82px 12px auto auto;
+    width: min(320px, calc(100vw - 24px));
+    max-height: calc(100dvh - 94px);
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 24px;
-    padding: 36px 16px max(36px, env(safe-area-inset-bottom));
+    gap: 22px;
+    padding: 24px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--paper);
-    border-left: 1px solid var(--line);
+    background: #fff;
+    color: #20243a;
+    border: 1px solid #d6dae5;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 8%);
+    opacity: 0;
     visibility: hidden;
-    transform: translateX(100%);
-    transition: transform .3s ease, visibility .3s;
+    transform: translateY(-8px);
+    transition: transform .25s ease, opacity .25s ease, visibility .25s;
   }
   .menu-toggle[aria-expanded="true"] + .nav {
+    opacity: 1;
     visibility: visible;
-    transform: translateX(0);
+    transform: translateY(0);
   }
   .menu-toggle:not([hidden]) + .nav a:not(.button) {
     font-size: clamp(20px, 5vw, 28px);
@@ -118,76 +118,7 @@
   }
   .menu-toggle:not([hidden]) + .nav .button { max-width: 100%; text-align: center; }
   html.menu-open { overflow: hidden; }
-  .work-project { grid-template-columns: minmax(0, 1fr); }
-  .service-list { gap: 8px; }
-  .service {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 0fr;
-    gap: 0;
-    padding-block: 4px;
-    transition: grid-template-rows .35s ease, gap .35s ease;
-  }
-  .service-intro {
-    padding: 14px 20px 12px 16px;
-    cursor: pointer;
-    transition: padding-bottom .35s ease;
-  }
-  .service:has(.service-toggle[aria-expanded="true"]) {
-    grid-template-rows: auto 1fr;
-    gap: 12px;
-  }
-  .service:has(.service-toggle[aria-expanded="true"]) .service-intro { padding-bottom: 40px; }
-  .service-toggle {
-    position: absolute;
-    top: 4px;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: var(--accent);
-    background: transparent;
-    cursor: pointer;
-    transition: color .25s ease;
-  }
-  .service-toggle::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 12px;
-    height: 18px;
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-    transform: translate(-50%, -50%);
-    transition: transform .25s ease;
-  }
-  .service-toggle[aria-expanded="true"] { color: white; }
-  .service-toggle[aria-expanded="true"]::before { transform: translate(-50%, -50%) rotate(90deg); }
-  .service-toggle[aria-expanded="true"]:focus-visible { outline-color: white; }
-  .service::before {
-    grid-area: 1 / 1 / 2 / 2;
-    border-radius: 32px 32px 12px 12px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(50% + 24px) calc(100% - 24px), 50% 100%, calc(50% - 24px) calc(100% - 24px), 0 calc(100% - 24px));
-  }
-  .service:has(.service-toggle[aria-expanded="true"])::before { opacity: 1; }
-  .service:has(.service-toggle[aria-expanded="true"]) h3, .service:has(.service-toggle[aria-expanded="true"]) p { color: white; }
-  .service ul {
-    min-height: 0;
-    align-self: stretch;
-    padding-inline: 16px 20px;
-    visibility: hidden;
-    transition: visibility .35s;
-  }
-  .service:has(.service-toggle[aria-expanded="true"]) ul { visibility: visible; }
-  .service:has(.service-toggle[aria-expanded="true"]) ul li { opacity: 1; transform: none; animation: service-reveal .3s ease both; }
-  .service:has(.service-toggle[aria-expanded="true"]) ul li:nth-child(2) { animation-delay: .065s; }
-  .service:has(.service-toggle[aria-expanded="true"]) ul li:nth-child(3) { animation-delay: .13s; }
-  @keyframes service-reveal {
-    from { opacity: 0; transform: translateY(-8px); }
-    to { opacity: 1; transform: none; }
-  }
+
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -195,11 +126,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service, .service-intro, .service ul { transition: none; }
-  .service-toggle, .service-toggle::before { transition: none; }
-  .service:has(.service-toggle[aria-expanded="true"]) ul li { animation: none; }
   .menu-icon span { transition: none; }
   .masthead::before, .menu-toggle:not([hidden]) + .nav { transition: none; }
-  .button, .nav a, .service::before, .service h3, .service h3::before, .service p { transition: none; }
-  .service ul li { transition: none !important; }
+  .button, .nav a { transition: none; }
 }
