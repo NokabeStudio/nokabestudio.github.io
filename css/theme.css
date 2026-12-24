@@ -59,10 +59,15 @@
   background: var(--xr-chip-bg);
   color: var(--accent);
 }
-.theme-toggle svg { width: 22px; height: 22px; }
-.theme-sun { display: none; }
-:root[data-theme="dark"] .theme-sun { display: block; }
-:root[data-theme="dark"] .theme-moon { display: none; }
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  width: 22px;
+  height: 22px;
+}
+.theme-sun { opacity: 0; transform: rotate(-25deg) scale(.8); }
+.theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(25deg) scale(.8); }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle { transition: none; }
@@ -74,3 +79,13 @@
 .masthead .theme-toggle { color: #20243a; }
 .masthead .theme-toggle:is(:hover, :focus-visible) { background: #dce5ff; color: #003ffc; }
 .masthead :focus-visible { outline-color: #003ffc; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-ready,
+  :root.theme-ready :is(.about, .chip, .project-trailer, .hero h1 em, .hero-bottom p, .section-copy, .section h2, .work-project-title, .service h3, .service p, .team-member p, .social-links, .background-preview, .background-preview select) {
+    transition: background-color .5s ease-in-out, color .38s ease-in-out, border-color .5s ease-in-out;
+  }
+  :root.theme-ready .theme-toggle svg {
+    transition: opacity .25s ease-in-out, transform .35s ease-in-out;
+  }
+}

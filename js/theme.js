@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const storageKey = 'nokabe-color-theme';
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
@@ -39,6 +39,7 @@
     toggle = document.querySelector('.theme-toggle');
     toggle.hidden = false;
     applyTheme();
+    root.classList.add('theme-ready');
     toggle.addEventListener('click', () => {
       preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
       try {
