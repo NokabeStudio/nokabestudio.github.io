@@ -49,6 +49,21 @@
 .button-solid, .button-outline:not(:disabled):is(:hover, :focus-visible) { color: white; background: var(--accent); border-color: var(--accent); }
 .button-solid:is(:hover, :focus-visible) { color: var(--accent); background: white; }
 
+.work-project :is(.button, .chip) {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  font-size: 1.125rem;
+}
+
+.work-project .button-solid { color: var(--paper); }
+.work-project .button-solid:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--accent);
+}
+
 .chip {
   display: inline-block;
   padding: 6px 12px;
