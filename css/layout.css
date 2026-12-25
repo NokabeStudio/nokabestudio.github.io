@@ -238,13 +238,14 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 24px);
-  max-width: 860px;
+  max-width: 1080px;
   margin: clamp(24px, 3vw, 36px) auto 0;
   padding: 0;
   list-style: none;
 }
 
 .team-member h3 {
+  overflow-wrap: anywhere;
   margin-top: 10px;
   font-size: clamp(17px, 1.5vw, 22px);
   letter-spacing: -.025em;
@@ -277,11 +278,11 @@
 .team-member:nth-child(1) .team-photo::before {
   inset: 0;
   background-position: left top;
-  transform: translate(2.8%, 3.5%);
+  transform: translate(-1%, 3.5%);
 }
 .team-member:nth-child(2) .team-photo::before {
-  background-position: right top;
-  transform: translate(5%, 7.9%);
+  background: url('../assets/illustrations/Artpablo88.png') center / contain no-repeat;
+  transform: translateY(7%);
 }
 .team-member:nth-child(3) .team-photo::before {
   background-position: left bottom;
@@ -290,6 +291,10 @@
 .team-member:nth-child(4) .team-photo::before {
   background-position: right bottom;
   transform: translate(5.2%, 7.5%);
+}
+.team-photo.vicepresidente::before {
+  background: url('../assets/illustrations/Vicepresidente.png') center / contain no-repeat;
+  transform: translateY(7%);
 }
 
 @media (prefers-reduced-motion: no-preference) {

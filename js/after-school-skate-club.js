@@ -5,7 +5,7 @@ const viewer = document.querySelector('dialog');
 const image = viewer.querySelector('img');
 const caption = viewer.querySelector('span');
 const frame = viewer.querySelector('.photo-frame');
-const movingElements = [frame, caption, ...viewer.querySelectorAll('button')];
+const movingElements = [frame, caption, ...viewer.querySelectorAll('.controls button')];
 const angles = [-1.2, 1.6, -0.8, 2, -1.7, 0.9, -2, 1.3, -0.5];
 let current = 0;
 let fade;
@@ -15,8 +15,6 @@ function showPhoto(index) {
   image.src = photos[current].href;
   image.alt = photos[current].querySelector('img').alt;
   caption.textContent = image.alt;
-  frame.style.setProperty('--close-top', `${Math.random() * 14 - 8}px`);
-  frame.style.setProperty('--close-right', `${Math.random() * 14 - 8}px`);
   fade?.cancel();
   if (!reducedMotion.matches) {
     fade = image.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });

@@ -1,8 +1,10 @@
 :root {
+  --content-width: min(88%, 1200px);
   --ink: #08080c;
   --slate: #363649;
   --paper: #d5d5df;
-  --play-background: #38384D;
+  --play-background: #50516c;
+  --photo-shadow: #38384d;
   --yellow: #ffc32b;
   --display: "Sedgwick Ave Display", "Arial Black", Impact, sans-serif;
   --play-angle: 1.6deg;
@@ -21,7 +23,7 @@ body {
 }
 
 .wrap {
-  width: min(88%, 1200px);
+  width: var(--content-width);
   margin-inline: auto;
 }
 
@@ -231,6 +233,21 @@ h2::after {
   gap: 6vw;
 }
 
+/* The full-width main background shows through around the gallery. */
+main, #play, .guide {
+  --edge: calc((100% - var(--content-width)) / 2);
+  --edge-color: rgb(0 0 0 / 35%);
+  background-image:
+    linear-gradient(to right, var(--edge-color), transparent var(--edge),
+      transparent calc(100% - var(--edge)), var(--edge-color)),
+    url("../assets/assc/concrete.webp");
+  background-blend-mode: normal, overlay;
+  background-size: 100% 100%, var(--texture-size, 46rem);
+  background-repeat: no-repeat, repeat;
+}
+
+main { background-color: var(--paper); }
+
 #play {
   --top-slope: calc(50vw * tan(var(--play-angle)));
   --bottom-slope: calc(-50vw * tan(var(--guide-angle)));
@@ -239,7 +256,9 @@ h2::after {
   padding-top: calc(clamp(3rem, 7vw, 6rem) + var(--top-slope));
   padding-bottom: calc(clamp(3rem, 7vw, 6rem) + var(--bottom-slope));
   color: white;
-  background: var(--play-background);
+  background-color: var(--play-background);
+  --texture-size: 52rem;
+  background-position: center;
   clip-path: polygon(0 0, 100% calc(2 * var(--top-slope)), 100% calc(100% - 2 * var(--bottom-slope)), 0 100%);
 }
 
@@ -257,7 +276,9 @@ h2::after {
 .guide {
   --top-slope: calc(-50vw * tan(var(--guide-angle)));
   --bottom-slope: calc(50vw * tan(var(--gallery-angle)));
-  background: var(--yellow);
+  background-color: var(--yellow);
+  --texture-size: 40rem;
+  background-position: right center;
   margin-top: calc(-1 * var(--top-slope));
   margin-bottom: calc(-1 * var(--bottom-slope));
   padding-top: calc(clamp(3rem, 7vw, 6rem) + var(--top-slope));
@@ -271,6 +292,9 @@ ol {
 }
 
 .guide li { text-align: center; }
+.guide li p {
+  margin-top: 2.5rem;
+}
 
 li h3 {
   display: inline-block;
@@ -288,9 +312,8 @@ li img, .photos img {
 }
 
 .guide img {
-  box-shadow: 10px 10px var(--play-background);
+  box-shadow: 10px 10px var(--photo-shadow);
   transform: rotate(-2deg);
-  margin-bottom: .75rem;
 }
 
 .guide li:nth-child(2) img { transform: rotate(2deg); }
@@ -324,7 +347,7 @@ iframe {
   grid-column: span 4;
   cursor: zoom-in;
   transform: rotate(-3deg);
-  box-shadow: 6px 7px var(--play-background);
+  box-shadow: 6px 7px var(--photo-shadow);
 }
 
 .photos a:nth-child(even) { transform: rotate(4deg); }
@@ -342,7 +365,7 @@ dialog {
   width: min(94vw, 1200px);
   height: min(94dvh, 820px);
   overflow: hidden;
-  padding: 1.6rem 1rem 1rem;
+  padding: clamp(40px, 5vw, 60px) 1rem 1rem;
   background: transparent;
   color: white;
   border: none;
@@ -368,7 +391,7 @@ dialog::backdrop {
 
 .photo-frame {
   position: relative;
-  width: min(100%, 177.78cqh);
+  width: min(calc(100% - 48px), 177.78cqh);
 }
 
 dialog img {
@@ -382,7 +405,7 @@ dialog button {
   width: clamp(48px, 6vw, 68px);
   aspect-ratio: 1;
   border: none;
-  background: url("../assets/assc/marker_orange.png") center / contain no-repeat;
+  background: url("../assets/assc/marker_yellow.png") center / contain no-repeat;
   cursor: pointer;
   transform: rotate(-9deg);
   filter: drop-shadow(3px 4px var(--ink));
@@ -392,12 +415,13 @@ dialog button:hover { scale: 1.12; }
 .previous { transform: rotate(-9deg) scaleX(-1); }
 .close {
   position: absolute;
-  top: var(--close-top);
-  right: var(--close-right);
+  top: 0;
+  right: 0;
   z-index: 1;
   width: 50px;
-  background-image: url("../assets/assc/marker_icon_white.png");
-  transform: rotate(45deg);
+  background-image: url("../assets/assc/close_red.png");
+  translate: 50% -50%;
+  transform: rotate(12deg);
 }
 
 .next { transform: rotate(7deg); }
@@ -417,13 +441,6 @@ dialog button:hover { scale: 1.12; }
   text-shadow: .06em .08em var(--ink);
 }
 
-.controls span::after {
-  content: "!";
-  display: inline-block;
-  margin-left: .1em;
-  color: var(--yellow);
-  transform: rotate(16deg);
-}
 .privacy { max-width: 70ch; padding-block: 4rem; }
 .privacy h1 {
   transform: none;
@@ -463,7 +480,7 @@ dialog button:hover { scale: 1.12; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog[open] :is(.photo-frame, button, .controls span) {
+  dialog[open] :is(.photo-frame, .controls button, .controls span) {
     animation: drift 5s ease-in-out infinite alternate;
   }
   @keyframes drift {

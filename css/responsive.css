@@ -25,7 +25,7 @@
     white-space: nowrap;
   }
   .work-grid, .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (min-width: 64rem) {
@@ -33,6 +33,7 @@
 }
 
 @media (max-width: 47.99rem) {
+  .team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :root { --logo-circle-size: min(105px, calc(25vw - var(--gutter) * .5)); }
   html { scroll-padding-top: 84px; }
   .masthead-inner { column-gap: 4px; }
