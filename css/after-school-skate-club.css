@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;
   --content-width: min(88%, 1200px);
   --ink: #08080c;
   --slate: #363649;
@@ -67,7 +68,7 @@ section { padding-block: clamp(3rem, 7vw, 6rem); }
 
 .hero {
   position: relative;
-  isolation: isolate;
+  z-index: 1;
   overflow: hidden;
   /* Match the photo edge to the center of the tilted divider. */
   --slope: calc(50vw * tan(var(--play-angle)));
@@ -96,7 +97,18 @@ section { padding-block: clamp(3rem, 7vw, 6rem); }
 
 .stripe {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.game-page, .game-page body {
+  background-color: #000;
+  overscroll-behavior-y: none;
+}
+
+/* Keep the outer stripes above the clipped sections and their margins separate. */
+.game-page body {
+  display: flex;
+  flex-direction: column;
 }
 
 .stripe::before {
@@ -233,20 +245,45 @@ h2::after {
   gap: 6vw;
 }
 
-/* The full-width main background shows through around the gallery. */
 main, #play, .guide {
   --edge: calc((100% - var(--content-width)) / 2);
   --edge-color: rgb(0 0 0 / 35%);
-  background-image:
-    linear-gradient(to right, var(--edge-color), transparent var(--edge),
-      transparent calc(100% - var(--edge)), var(--edge-color)),
-    url("../assets/assc/concrete.webp");
-  background-blend-mode: normal, overlay;
-  background-size: 100% 100%, var(--texture-size, 46rem);
-  background-repeat: no-repeat, repeat;
+  --shade: linear-gradient(to right, var(--edge-color), transparent var(--edge),
+    transparent calc(100% - var(--edge)), var(--edge-color));
+  background-image: var(--shade);
 }
 
-main { background-color: var(--paper); }
+main, .guide {
+  position: relative;
+  isolation: isolate;
+}
+
+main {
+  background-color: var(--paper);
+  --texture-dark: #ababbf;
+  --texture-light: #fff;
+}
+
+/* Use concrete only as a mask so its raw grey pixels never cover the section.
+   The two endpoints reproduce overlay at black and white respectively. */
+@supports (mask-mode: luminance) {
+  :is(main, .guide)::before, :is(main, .guide)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--shade), var(--texture-dark);
+    mask-image: url("../assets/assc/concrete.webp");
+    mask-size: var(--texture-size, 46rem);
+    mask-position: var(--texture-position, left top);
+  }
+
+  :is(main, .guide)::after {
+    background-color: var(--texture-light);
+    mask-mode: luminance;
+  }
+}
 
 #play {
   --top-slope: calc(50vw * tan(var(--play-angle)));
@@ -257,7 +294,10 @@ main { background-color: var(--paper); }
   padding-bottom: calc(clamp(3rem, 7vw, 6rem) + var(--bottom-slope));
   color: white;
   background-color: var(--play-background);
-  --texture-size: 52rem;
+  background-image: var(--shade), url("../assets/assc/concrete.webp");
+  background-blend-mode: normal, overlay;
+  background-size: 100% 100%, 52rem;
+  background-repeat: no-repeat, repeat;
   background-position: center;
   clip-path: polygon(0 0, 100% calc(2 * var(--top-slope)), 100% calc(100% - 2 * var(--bottom-slope)), 0 100%);
 }
@@ -274,11 +314,13 @@ main { background-color: var(--paper); }
 .play p, .guide li p { transform: rotate(1deg); }
 .play p + p, .guide li:nth-child(even) p { transform: rotate(-1deg); }
 .guide {
+  background-color: var(--yellow);
+  --texture-dark: #ff8700;
+  --texture-light: #ffff56;
+  --texture-size: 40rem;
+  --texture-position: right center;
   --top-slope: calc(-50vw * tan(var(--guide-angle)));
   --bottom-slope: calc(50vw * tan(var(--gallery-angle)));
-  background-color: var(--yellow);
-  --texture-size: 40rem;
-  background-position: right center;
   margin-top: calc(-1 * var(--top-slope));
   margin-bottom: calc(-1 * var(--bottom-slope));
   padding-top: calc(clamp(3rem, 7vw, 6rem) + var(--top-slope));

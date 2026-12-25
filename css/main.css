@@ -26,6 +26,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html, body { overscroll-behavior-y: none; }
 html { scroll-padding-top: 68px; }
 body { margin: 0; }
 a { color: inherit; }

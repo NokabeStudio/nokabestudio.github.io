@@ -1,3 +1,5 @@
+import './overscroll.js';
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const photos = [...document.querySelectorAll('.photos a')];
