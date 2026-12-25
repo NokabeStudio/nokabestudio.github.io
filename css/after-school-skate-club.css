@@ -250,7 +250,9 @@ main, #play, .guide {
   --edge-color: rgb(0 0 0 / 35%);
   --shade: linear-gradient(to right, var(--edge-color), transparent var(--edge),
     transparent calc(100% - var(--edge)), var(--edge-color));
-  background-image: var(--shade);
+  background-image: var(--shade), var(--texture);
+  background-size: 100% 100%, var(--texture-size);
+  background-repeat: no-repeat, repeat;
 }
 
 main, .guide {
@@ -258,31 +260,11 @@ main, .guide {
   isolation: isolate;
 }
 
+/* The light textures include their base colors to avoid mobile compositing differences. */
 main {
   background-color: var(--paper);
-  --texture-dark: #ababbf;
-  --texture-light: #fff;
-}
-
-/* Use concrete only as a mask so its raw grey pixels never cover the section.
-   The two endpoints reproduce overlay at black and white respectively. */
-@supports (mask-mode: luminance) {
-  :is(main, .guide)::before, :is(main, .guide)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--shade), var(--texture-dark);
-    mask-image: url("../assets/assc/concrete.webp");
-    mask-size: var(--texture-size, 46rem);
-    mask-position: var(--texture-position, left top);
-  }
-
-  :is(main, .guide)::after {
-    background-color: var(--texture-light);
-    mask-mode: luminance;
-  }
+  --texture: url("../assets/assc/concrete-gallery.webp");
+  --texture-size: 46rem;
 }
 
 #play {
@@ -294,10 +276,9 @@ main {
   padding-bottom: calc(clamp(3rem, 7vw, 6rem) + var(--bottom-slope));
   color: white;
   background-color: var(--play-background);
-  background-image: var(--shade), url("../assets/assc/concrete.webp");
+  --texture: url("../assets/assc/concrete.webp");
+  --texture-size: 52rem;
   background-blend-mode: normal, overlay;
-  background-size: 100% 100%, 52rem;
-  background-repeat: no-repeat, repeat;
   background-position: center;
   clip-path: polygon(0 0, 100% calc(2 * var(--top-slope)), 100% calc(100% - 2 * var(--bottom-slope)), 0 100%);
 }
@@ -315,10 +296,9 @@ main {
 .play p + p, .guide li:nth-child(even) p { transform: rotate(-1deg); }
 .guide {
   background-color: var(--yellow);
-  --texture-dark: #ff8700;
-  --texture-light: #ffff56;
+  --texture: url("../assets/assc/concrete-instructions.webp");
   --texture-size: 40rem;
-  --texture-position: right center;
+  background-position: right center;
   --top-slope: calc(-50vw * tan(var(--guide-angle)));
   --bottom-slope: calc(50vw * tan(var(--gallery-angle)));
   margin-top: calc(-1 * var(--top-slope));
