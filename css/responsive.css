@@ -28,10 +28,6 @@
   .team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-@media (min-width: 64rem) {
-  .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (max-width: 47.99rem) {
   .team-member:last-child:nth-child(odd) { grid-column: 1 / -1; }
   :root { --logo-circle-size: min(105px, calc(25vw - var(--gutter) * .5)); }

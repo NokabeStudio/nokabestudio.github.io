@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --paper: #f0f2f6;
   --ink: #20243a;
   --muted: #51576b;
@@ -16,7 +16,8 @@
   --about-background: var(--noise-layer), repeating-linear-gradient(to right, #ffffff16 0 1px, transparent 1px 48px), repeating-linear-gradient(to bottom, #ffffff16 0 1px, transparent 1px 48px), var(--accent);
   --gutter: clamp(18px, 4vw, 72px);
   --logo-circle-size: min(170px, calc(25vw - var(--gutter) * .5));
-  --edge-fade: max(var(--gutter), calc((100% - 1640px) / 2));
+  --content-width: min(88%, 1200px);
+  --edge-fade: calc((100% - var(--content-width)) / 2);
   font-family: Satoshi, Arial, sans-serif;
   color: var(--ink);
   background:
