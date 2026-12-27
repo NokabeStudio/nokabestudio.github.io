@@ -5,7 +5,7 @@
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#000000">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>After School Skate Club by Nokabe Studio</title>
+  <title data-i18n="title">After School Skate Club by Nokabe Studio</title>
   <meta name="description" content="Turn your table into a mixed reality skatepark. Pick a fingerboard, learn tricks in Skate School and skate with your hands.">
   <link rel="canonical" href="https://nokabe.es/after-school-skate-club/">
   <meta property="og:type" content="website">
@@ -27,26 +27,27 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500&amp;family=Sedgwick+Ave+Display&amp;display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="../css/after-school-skate-club.css?v=12">
+  <link rel="stylesheet" href="../css/after-school-skate-club.css?v=21">
   <script type="module" src="../js/after-school-skate-club.js?v=2"></script>
+  <script type="module" src="../js/assc-language.js?v=5"></script>
 </head>
 <body>
   <header class="hero">
     <video class="hero-video" autoplay muted loop playsinline aria-hidden="true"
       poster="../assets/assc/fingerboard_01.png" src="../assets/assc/fingerboard_loop.mp4"></video>
-    <nav class="wrap" aria-label="Main">
+    <nav class="wrap" aria-label="Main" data-label="main">
       <a class="brand studio" href="/">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name"><span class="back-label">Back to</span> Nokabe Studio</span>
+        <span class="brand-name"><span class="back-label" data-i18n="back">Back to</span> Nokabe Studio</span>
       </a>
-      <a href="#play">How to Play</a>
-      <a href="#gallery">Gallery</a>
+      <a href="#play" data-i18n="play">How to Play</a>
+      <span class="assc-gallery-nav"><a href="#gallery" data-i18n="gallery">Gallery</a></span>
     </nav>
     <div class="wrap intro">
-      <h1 class="game-title"><span>After School</span> <span>Skate Club</span></h1>
-      <p>Turn any table into a skatepark. Pick your fingerboard, learn tricks in Skate School and skate with your hands in mixed reality.</p>
+      <h1 class="game-title"><img src="../assets/assc/after_school_skate_club.png" width="1920" height="1080" alt="After School Skate Club"></h1>
+      <p data-i18n="intro">Turn any table into a skatepark. Pick your fingerboard, learn tricks in Skate School and skate with your hands in mixed reality.</p>
       <div class="actions">
-        <a class="button" href="#play">Play Now on Quest</a>
+        <a class="button" href="#play" data-i18n="quest">Play Now on Quest</a>
       </div>
     </div>
   </header>
@@ -55,64 +56,64 @@
     <section id="play" aria-labelledby="play-title">
       <div class="wrap play">
         <div>
-          <h2 id="play-title"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> How to Play</h2>
-          <p>Hand tracking lets you control the board with your fingers. Keep your hands in view and watch the arrows beside the board as you move.</p>
-          <p>Open Skate School from the board menu. Learn the ollie, then try a kickflip, heelflip or palm flip. Watch for the trick name and points when you land.</p>
+          <h2 id="play-title" data-i18n="play"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> How to Play</h2>
+          <p data-i18n="hands">Hand tracking lets you control the board with your fingers. Keep your hands in view and watch the arrows beside the board as you move.</p>
+          <p data-i18n="school">Open Skate School from the board menu. Learn the ollie, then try a kickflip, heelflip or palm flip. Watch for the trick name and points when you land.</p>
         </div>
         <div class="trailer">
-          <iframe src="https://player.vimeo.com/video/1257819949?autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0" title="After School Skate Club trailer" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://player.vimeo.com/video/1257819949?autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0" title="After School Skate Club trailer" data-title="trailer" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </section>
     <div class="stripe stripe-guide" aria-hidden="true"></div>
     <section class="guide" aria-labelledby="guide-title">
       <div class="wrap">
-        <h2 id="guide-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Instructions</h2>
+        <h2 id="guide-title" data-i18n="guide"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Instructions</h2>
         <ol>
           <li>
-            <img src="../assets/assc/skateparks.png" alt="Skatepark layouts with ramps and rails" loading="lazy">
-            <p>Choose a spot on your table for your skatepark. Leave enough room to skate up to the ramps and land your tricks.</p>
+            <img src="../assets/assc/skateparks.png" alt="Skatepark layouts with ramps and rails" data-alt="parksAlt" loading="lazy">
+            <p data-i18n="spot">Choose a spot on your table for your skatepark. Leave enough room to skate up to the ramps and land your tricks.</p>
           </li>
           <li>
-            <img src="../assets/assc/skates.png" alt="Five fingerboards with different deck graphics" loading="lazy">
-            <p>Use the arrows above and below the board in the menu to browse deck designs.</p>
+            <img src="../assets/assc/skates.png" alt="Five fingerboards with different deck graphics" data-alt="decksAlt" loading="lazy">
+            <p data-i18n="browse">Use the arrows above and below the board in the menu to browse deck designs.</p>
           </li>
           <li>
-            <img src="../assets/assc/fingerboard_05.png" alt="A fingerboard in the air above a ramp" loading="lazy">
-            <p>Keep your palm level and quickly spread your index and middle fingers apart. Then land every trick to graduate from Skate School.</p>
+            <img src="../assets/assc/fingerboard_05.png" alt="A fingerboard in the air above a ramp" data-alt="jumpAlt" loading="lazy">
+            <p data-i18n="trick">Keep your palm level and quickly spread your index and middle fingers apart. Then land every trick to graduate from Skate School.</p>
           </li>
         </ol>
       </div>
     </section>
     <div class="stripe stripe-gallery" aria-hidden="true"></div>
     <section class="wrap gallery" id="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title"><i class="fa-solid fa-images" aria-hidden="true"></i> Gallery</h2>
-      <h3><i class="fa-solid fa-camera" aria-hidden="true"></i> In-Game Screenshots</h3>
+      <h2 id="gallery-title" data-i18n="gallery"><i class="fa-solid fa-images" aria-hidden="true"></i> Gallery</h2>
+      <h3 data-i18n="screenshots"><i class="fa-solid fa-camera" aria-hidden="true"></i> In-Game Screenshots</h3>
       <div class="photos screenshots">
-        <a href="../assets/assc/fingerboard_01.png"><img src="../assets/assc/fingerboard_01.png" alt="Air over the tabletop" loading="lazy"></a>
-        <a href="../assets/assc/fingerboard_02.png"><img src="../assets/assc/fingerboard_02.png" alt="Board menu" loading="lazy"></a>
-        <a href="../assets/assc/fingerboard_03.png"><img src="../assets/assc/fingerboard_03.png" alt="Hand tracking indicators" loading="lazy"></a>
-        <a href="../assets/assc/fingerboard_04.png"><img src="../assets/assc/fingerboard_04.png" alt="Kickflip landing" loading="lazy"></a>
-        <a href="../assets/assc/fingerboard_05.png"><img src="../assets/assc/fingerboard_05.png" alt="Board in flight" loading="lazy"></a>
+        <a href="../assets/assc/fingerboard_01.png"><img src="../assets/assc/fingerboard_01.png" alt="Air over the tabletop" data-alt="air" loading="lazy"></a>
+        <a href="../assets/assc/fingerboard_02.png"><img src="../assets/assc/fingerboard_02.png" alt="Board menu" data-alt="menu" loading="lazy"></a>
+        <a href="../assets/assc/fingerboard_03.png"><img src="../assets/assc/fingerboard_03.png" alt="Hand tracking indicators" data-alt="indicators" loading="lazy"></a>
+        <a href="../assets/assc/fingerboard_04.png"><img src="../assets/assc/fingerboard_04.png" alt="Kickflip landing" data-alt="landing" loading="lazy"></a>
+        <a href="../assets/assc/fingerboard_05.png"><img src="../assets/assc/fingerboard_05.png" alt="Board in flight" data-alt="flight" loading="lazy"></a>
       </div>
-      <h3><i class="fa-solid fa-box-open" aria-hidden="true"></i> Game Assets</h3>
+      <h3 data-i18n="assets"><i class="fa-solid fa-box-open" aria-hidden="true"></i> Game Assets</h3>
       <div class="photos assets">
-        <a href="../assets/assc/skates.png"><img src="../assets/assc/skates.png" alt="Deck designs" loading="lazy"></a>
-        <a href="../assets/assc/ramps.png"><img src="../assets/assc/ramps.png" alt="Wooden ramps" loading="lazy"></a>
-        <a href="../assets/assc/ramps2.png"><img src="../assets/assc/ramps2.png" alt="Ramps from above" loading="lazy"></a>
-        <a href="../assets/assc/skateparks.png"><img src="../assets/assc/skateparks.png" alt="Skatepark layouts" loading="lazy"></a>
+        <a href="../assets/assc/skates.png"><img src="../assets/assc/skates.png" alt="Deck designs" data-alt="decks" loading="lazy"></a>
+        <a href="../assets/assc/ramps.png"><img src="../assets/assc/ramps.png" alt="Wooden ramps" data-alt="ramps" loading="lazy"></a>
+        <a href="../assets/assc/ramps2.png"><img src="../assets/assc/ramps2.png" alt="Ramps from above" data-alt="above" loading="lazy"></a>
+        <a href="../assets/assc/skateparks.png"><img src="../assets/assc/skateparks.png" alt="Skatepark layouts" data-alt="layouts" loading="lazy"></a>
       </div>
-      <dialog aria-label="Gallery viewer">
+      <dialog aria-label="Gallery viewer" data-label="viewer">
         <div class="photo-area">
           <div class="photo-frame">
-            <button class="close" aria-label="Close" autofocus></button>
+            <button class="close" aria-label="Close" data-label="close" autofocus></button>
             <img alt="">
           </div>
         </div>
         <div class="controls">
-          <button class="previous" aria-label="Previous image"></button>
+          <button class="previous" aria-label="Previous image" data-label="prev"></button>
           <span aria-live="polite"></span>
-          <button class="next" aria-label="Next image"></button>
+          <button class="next" aria-label="Next image" data-label="next"></button>
         </div>
       </dialog>
     </section>
@@ -120,8 +121,8 @@
   <div class="stripe stripe-footer" aria-hidden="true"></div>
   <footer>
     <div class="wrap">
-      <a href="/after-school-skate-club/privacy/">Privacy Policy</a>
-      <span>© Created by Nokabe Studio in 2026</span>
+      <a href="/after-school-skate-club/privacy/" data-i18n="policy">Privacy Policy</a>
+      <span data-i18n="credit">© Created by Nokabe Studio in 2026</span>
     </div>
   </footer>
 </body>
