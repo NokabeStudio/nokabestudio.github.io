@@ -47,7 +47,7 @@
 .button-outline { color: var(--accent); }
 .button-outline:disabled { color: #777; border-color: var(--accent); cursor: default; }
 .button-solid, .button-outline:not(:disabled):is(:hover, :focus-visible) { color: white; background: var(--accent); border-color: var(--accent); }
-.button-solid:is(:hover, :focus-visible) { color: var(--accent); background: white; }
+.button-solid:not(:disabled):is(:hover, :focus-visible) { color: var(--accent); background: white; }
 
 .work-project :is(.button, .chip) {
   justify-self: start;
@@ -59,7 +59,13 @@
 }
 
 .work-project .button-solid { color: var(--paper); }
-.work-project .button-solid:is(:hover, :focus-visible) {
+.work-project .button-solid:disabled {
+  cursor: not-allowed;
+  font-family: inherit;
+  line-height: inherit;
+  opacity: .6;
+}
+.work-project .button-solid:not(:disabled):is(:hover, :focus-visible) {
   background: var(--paper);
   color: var(--accent);
 }
@@ -90,15 +96,3 @@
 
 .service p { max-width: 48ch; color: var(--muted); }
 
-.service-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.service-xr .chip { background: var(--xr-chip-bg); }
-.service-game .chip { background: var(--game-chip-bg); }
-.service-chips .chip:nth-child(even) { background: var(--secondary-chip-bg); }

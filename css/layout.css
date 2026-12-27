@@ -209,6 +209,20 @@
   opacity: 0;
 }
 
+.project-preview .assc-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.assc-preview img {
+  width: 63%;
+  height: auto;
+  max-height: 65%;
+  object-fit: contain;
+}
+
 .project-preview:is(:hover, :focus-visible) span { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {

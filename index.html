@@ -27,8 +27,8 @@
   <link rel="icon" href="assets/icons/nokabe.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="css/main.css?v=2">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css?v=10">
+  <link rel="stylesheet" href="css/components.css?v=3">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/backgrounds.css">
   <link rel="stylesheet" href="css/theme.css">
@@ -49,9 +49,9 @@
         <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <nav class="nav" id="primary-nav" aria-label="Primary">
-        <a href="#works">Our Products</a>
-        <a href="#services">What We Do</a>
-        <a href="#about">About Us</a>
+        <a href="#works">Our products</a>
+        <a href="#services">What we do</a>
+        <a href="#about">About us</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
           <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.3A8.8 8.8 0 0 1 9.7 3.5a8.8 8.8 0 1 0 10.8 10.8Z"/></svg>
           <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
@@ -79,21 +79,23 @@
       <h2 class="section-heading" id="work-title"><span>Our Products</span></h2>
       <div class="work-grid">
         <article class="work-project" aria-labelledby="after-school-skate-club-title">
-          <a class="project-trailer project-preview" href="/after-school-skate-club/" aria-label="Check Official Page: After School Skate Club">
+          <a class="project-trailer project-preview" href="/after-school-skate-club/" aria-label="Check official page: After School Skate Club">
             <video src="assets/assc/fingerboard_loop.mp4" poster="assets/assc/fingerboard_01.png" autoplay muted loop playsinline aria-hidden="true"></video>
-            <span>Check Official Page</span>
+            <span class="assc-preview">
+              <img src="assets/assc/after_school_skate_club.png" width="1920" height="1080" alt="">
+            </span>
           </a>
           <h3 class="work-project-title" id="after-school-skate-club-title">After School Skate Club</h3>
-          <p class="section-copy work-description">Turn any table into your skatepark! Relive the fun of fingerboarding using just your hands. Master tricks, graduate from Skate School, choose your board, and develop your own skating style in mixed reality.</p>
-          <a class="button button-solid" href="/after-school-skate-club/">Check Official Page</a>
+          <p class="section-copy work-description">Turn your table into a skatepark and land your first kickflip in mixed reality. Pick your board, show off your tricks, and skate with just your hands. Get After School Skate Club on Meta Quest and play now!</p>
+          <a class="button button-solid" href="/after-school-skate-club/">Check official page</a>
         </article>
         <article class="work-project" aria-labelledby="biomi-title">
           <div class="project-trailer">
-            <iframe src="https://player.vimeo.com/video/1256857107?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Biomi XR trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            <iframe src="https://player.vimeo.com/video/1256857107?app_id=122963&amp;muted=1&amp;autoplay=1&amp;loop=1&amp;autopause=0&amp;quality=auto&amp;title=0&amp;byline=0&amp;portrait=0" title="Biomi Pocket Garden trailer" width="1280" height="720" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
           </div>
-          <h3 class="work-project-title" id="biomi-title">Biomi XR</h3>
+          <h3 class="work-project-title" id="biomi-title">Biomi Pocket Garden</h3>
           <p class="section-copy work-description">Take a break and tend to your own garden. Care for your plants, watch them grow over time and enjoy the simple pleasure of creating a peaceful green space at your own pace.</p>
-          <span class="chip">Coming soon</span>
+          <button type="button" class="button button-solid" disabled>Coming soon</button>
         </article>
         <!-- <article class="work-project" aria-labelledby="robot-game-title">
           <div class="project-trailer project-placeholder" aria-label="Project preview pending">
@@ -114,14 +116,12 @@
             <h3>VR &amp; XR Development</h3>
             <p>We specialise in VR and XR games, with natural interactions using hand tracking and controllers.</p>
           </div>
-          <ul class="service-chips"><li class="chip">Hand tracking</li><li class="chip">Controller interactions</li><li class="chip">Spatial interaction design</li><li class="chip">Device testing</li></ul>
         </li>
         <li class="service service-game">
           <div class="service-intro">
             <h3>Game Development</h3>
             <p>We develop games with a focus on engaging mechanics, responsive controls and playability.</p>
           </div>
-          <ul class="service-chips"><li class="chip">Gameplay and interaction</li><li class="chip">Game design and mechanics</li><li class="chip">Playtesting and refinement</li></ul>
         </li>
       </ul>
     </section>
@@ -129,7 +129,7 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-inner">
         <img class="about-logo" src="assets/icons/nokabe.svg" alt="Nokabe Studio">
-        <h2 id="about-title">About Us</h2>
+        <h2 id="about-title">About us</h2>
         <p class="about-copy">Friends with different skills and a shared passion for creating together and bringing the games we want to play to life.</p>
         <!-- <ul class="team-grid" aria-label="Our team">
           <li class="team-member">
